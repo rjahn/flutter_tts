@@ -33,12 +33,12 @@ apply plugin: 'com.android.library'
 // applying the Kotlin Gradle Plugin themselves). AGP 9+ provides built-in
 // Kotlin, so only apply KGP for apps still on older AGP versions, per
 // https://docs.flutter.dev/release/breaking-changes/migrate-to-built-in-kotlin/for-plugin-authors
-def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0] as int
-def builtInKotlin = (findProperty("android.builtInKotlin") ?: "false").toString().toBoolean()
-def usesLegacyKgp = agpMajor < 9 || !builtInKotlin
-if (usesLegacyKgp) {
-    apply plugin: 'kotlin-android'
-}
+//def agpMajor = com.android.Version.ANDROID_GRADLE_PLUGIN_VERSION.tokenize('.')[0] as int
+//def builtInKotlin = (findProperty("android.builtInKotlin") ?: "false").toString().toBoolean()
+//def usesLegacyKgp = agpMajor < 9 || !builtInKotlin
+//if (usesLegacyKgp) {
+//    apply plugin: 'kotlin-android--'
+//}
 
 android {
     compileSdk 36
@@ -60,16 +60,22 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-
-}
-
-if (usesLegacyKgp) {
-    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    
+    kotlin {
         compilerOptions {
-            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+            jvmTarget = org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11
         }
-    }
+    }    
+
 }
+
+//if (usesLegacyKgp) {
+//    tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+//        compilerOptions {
+//            jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_11)
+//        }
+//    }
+//}
 
 dependencies {
     testImplementation "junit:junit:4.13.2"
